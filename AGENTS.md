@@ -1,6 +1,7 @@
 # Odhaczone: agent rules
 
 This file is always active. Apply it to every task, without being reminded.
+**Before starting any work**, update the repository to the latest version (see step 1 in section 2).
 Tasks arrive as Scrum user stories with acceptance criteria.
 The acceptance criteria are the definition of "done".
 
@@ -16,8 +17,8 @@ The acceptance criteria are the definition of "done".
 
 Follow these steps in order and do not ask clarifying questions. When something is missing, make a reasonable assumption and list it in the report.
 
-1. **Understand the task.** Extract the story number (e.g. H3) and the acceptance criteria. Plan which files from section 3 you will change. If the story depends on one that is not done yet (e.g. the modules from H1 are missing), stop and tell the developer.
-2. **Check the repository.** Run `git status`. If there are uncommitted changes, stop and ask what to do with them. Then run `git switch main` and `git pull`.
+1. **Update the repository.** Before starting any work, run `git status`. If there are uncommitted changes, stop and ask what to do with them. Otherwise, update to the latest version with `git switch main` and `git pull`. If updating fails (e.g. conflicts or network/auth error), stop and tell the developer.
+2. **Understand the task.** Extract the story number (e.g. H3) and the acceptance criteria. Plan which files from section 3 you will change. If the story depends on one that is not done yet (e.g. the modules from H1 are missing), stop and tell the developer.
 3. **Create a new branch** from `main`: `feature/<short-description-in-english>`, e.g. `feature/H3-delete-task`. Never work on `main`.
 4. **Implement** only what is in the task, following sections 3-5. Do not add extra features.
 5. **Check quality:** run `npm run format`, then `npm run lint` and `npm run format:check`. Fix everything until they pass without errors.
