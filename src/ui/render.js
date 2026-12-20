@@ -1,6 +1,7 @@
 import { UI_TEXT } from "../config/constants.js";
 import { createElement, qs } from "../utils/dom.js";
 import { createAppHeader } from "./components/app-header.js";
+import { createFilterBar } from "./components/filter-bar.js";
 import { createTaskForm } from "./components/task-form.js";
 import { createTaskList } from "./components/task-list.js";
 
@@ -13,7 +14,14 @@ export function render(state, handlers) {
   const app = createElement("main", { className: "app" }, [
     createAppHeader({ title: UI_TEXT.APP_TITLE }),
     createTaskForm({ onAddTask: handlers.onAddTask }),
-    createTaskList({ tasks: state.tasks, onRemoveTask: handlers.onRemoveTask }),
+    createFilterBar({
+      activeFilter: state.filter,
+      onFilterChange: handlers.onFilterChange,
+    }),
+    createTaskList({
+      tasks: state.visibleTasks,
+      onRemoveTask: handlers.onRemoveTask,
+    }),
   ]);
 
   root.replaceChildren(app);

@@ -1,3 +1,4 @@
+import { filterTasks } from "./logic/filters.js";
 import { addTask, removeTask } from "./logic/task-actions.js";
 import { getState, setState, subscribe } from "./state/store.js";
 import { clearAndFocusTaskInput, render } from "./ui/render.js";
@@ -5,6 +6,7 @@ import { clearAndFocusTaskInput, render } from "./ui/render.js";
 const handlers = {
   onAddTask: handleAddTask,
   onRemoveTask: handleRemoveTask,
+  onFilterChange: handleFilterChange,
 };
 
 function handleAddTask(rawText) {
@@ -27,8 +29,18 @@ function handleRemoveTask(taskId) {
   }
 }
 
-subscribe((state) => {
-  render(state, handlers);
-});
+function handleFilterChange(filter) {
+  if (getState().filter === filter) {
+    return;
+  }
+  setState({ filter });
+}
 
-render(getState(), handlers);
+function renderApp(state) {
+  const visibleTasks = filterTasks(state.tasks, state.filter);
+  render({ ...state, visibleTasks }, handlers);
+}
+
+subscribe(renderApp);
+
+renderApp(getState());
