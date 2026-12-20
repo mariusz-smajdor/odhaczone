@@ -13,7 +13,7 @@ export function render(state, handlers) {
   const app = createElement("main", { className: "app" }, [
     createAppHeader({ title: UI_TEXT.APP_TITLE }),
     createTaskForm({ onAddTask: handlers.onAddTask }),
-    createTaskList({ tasks: state.tasks }),
+    createTaskList({ tasks: state.tasks, onRemoveTask: handlers.onRemoveTask }),
   ]);
 
   root.replaceChildren(app);

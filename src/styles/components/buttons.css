@@ -22,3 +22,12 @@
 .btn--primary:hover {
   background-color: var(--color-primary-hover);
 }
+
+.btn--danger {
+  color: var(--color-danger-text);
+  background-color: var(--color-danger);
+}
+
+.btn--danger:hover {
+  background-color: var(--color-danger-hover);
+}
