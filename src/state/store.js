@@ -1,5 +1,8 @@
+import { FILTERS } from "../config/constants.js";
+
 let state = {
   tasks: [],
+  filter: FILTERS.ALL,
 };
 
 const listeners = new Set();
