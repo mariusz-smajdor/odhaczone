@@ -8,3 +8,8 @@ export function addTask(tasks, rawText) {
   }
   return [...tasks, createTask(text)];
 }
+
+export function removeTask(tasks, taskId) {
+  const nextTasks = tasks.filter((task) => task.id !== taskId);
+  return nextTasks.length === tasks.length ? tasks : nextTasks;
+}
